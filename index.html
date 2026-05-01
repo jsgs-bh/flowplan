@@ -562,28 +562,7 @@ function buildPlan(){
   ]};
 }
 
-// ============ INIT ============
-function init(){
-  loadFromStorage();
-  populatePrintDropdown();
-  populateFilters();
-  renderPwdList();
-  renderAll();
-}
-
-function loadFromStorage(){
-  adminPwd=lsGet(LS_ADMINPWD,'admin123');
-  followPwds=lsGet(LS_FOLLOWPWDS,['follow123']);
-  checked=lsGet(LS_CHECKED,{});
-  const saved=lsGet(LS_PLAN,null);
-  if(saved&&saved.projects&&saved.projects.length){
-    planData=saved;
-  } else {
-    planData=buildPlan();
-    savePlan();
-  }
-}
-
+// ============ STORAGE HELPERS ============
 function lsGet(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function saveChecked(){lsSet(LS_CHECKED,checked);showSaveIndicator();}
@@ -595,7 +574,24 @@ function showSaveIndicator(){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>el.classList.remove('show'),2000);
 }
-let saveTimer=null;
+
+// ============ INIT ============
+function init(){
+  adminPwd=lsGet(LS_ADMINPWD,'admin123');
+  followPwds=lsGet(LS_FOLLOWPWDS,['follow123']);
+  checked=lsGet(LS_CHECKED,{});
+  const saved=lsGet(LS_PLAN,null);
+  if(saved&&saved.projects&&saved.projects.length){
+    planData=saved;
+  } else {
+    planData=buildPlan();
+    savePlan();
+  }
+  populatePrintDropdown();
+  populateFilters();
+  renderPwdList();
+  renderAll();
+}
 
 function renderAll(){
   renderMain();
